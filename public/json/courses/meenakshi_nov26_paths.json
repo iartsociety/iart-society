@@ -73,30 +73,12 @@
       "url": "https://player.vimeo.com/video/1242591755?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;playsinline=0",
       "description": "Introduction Video, Chapter Links can be found within the Player Controls of the Video",
       "chapters": [
-    {
-      "time": "00:36",
-      "title": "Introduction"
-    },
-    {
-      "time": "15:21",
-      "title": "Brushes Explained"
-    },
-    {
-      "time": "23:10",
-      "title": "App Introduciton"
-    },
-    {
-      "time": "29:12",
-      "title": "Painting Area & Lighting"
-    },
-    {
-      "time": "35:12",
-      "title": "Before Class Preparation"
-    },
-    {
-      "time": "39:46",
-      "title": "Worksheet And Doc Info"
-    }
+    { "time": "00:36", "title": "Introduction" },
+    { "time": "15:21", "title": "Brushes Explained" },
+    { "time": "23:10", "title": "App Introduction" },
+    { "time": "29:12", "title": "Painting Area & Lighting" },
+    { "time": "35:12", "title": "Before Class Preparation" },
+    { "time": "39:46", "title": "Worksheet And Doc Info" }
   ]
     },
   {
@@ -104,65 +86,37 @@
       "date": "2026-11-15",
       "url": "https://player.vimeo.com/video/1247155888?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;playsinline=0",
       "description": "Lotus Shading, Chapter Links can be found within the Player Controls of the Video",
-      
-"chapters": [
-  {
-    "time": "00:05:15",
-    "title": "Start"
-  },
-  {
-    "time": "00:09:38",
-    "title": "Lotus Shading Color"
-  },
-  {
-    "time": "00:16:10",
-    "title": "Brush Technique for Shading"
-  },
-  {
-    "time": "00:23:37",
-    "title": "Feedback p1"
-  },
-  {
-    "time": "00:31:29",
-    "title": "Brush Technique 2"
-  },
-  {
-    "time": "00:42:14",
-    "title": "Lotus Shading Theory"
-  },
-  {
-    "time": "00:47:05",
-    "title": "Lotus Shading"
-  },
-  {
-    "time": "00:55:31",
-    "title": "Feedback p2"
-  },
-  {
-    "time": "01:04:40",
-    "title": "Lotus Shading - Yellow"
-  },
-  {
-    "time": "01:13:56",
-    "title": "Left Over Paint"
-  },
-  {
-    "time": "01:20:15",
-    "title": "Next Week Face Prep"
-  }
-]
+      "chapters": [
+              { "time": "00:05:15", "title": "Start" },
+              { "time": "00:09:38", "title": "Lotus Shading Color" },
+              { "time": "00:16:10", "title": "Brush Technique for Shading" },
+              { "time": "00:23:37", "title": "Feedback p1" },
+              { "time": "00:31:29", "title": "Brush Technique 2" },
+              { "time": "00:42:14", "title": "Lotus Shading Theory" },
+              { "time": "00:47:05", "title": "Lotus Shading" },
+              { "time": "00:55:31", "title": "Feedback p2" },
+              { "time": "01:04:40", "title": "Lotus Shading - Yellow" },
+              { "time": "01:13:56", "title": "Left Over Paint" },
+              { "time": "01:20:15", "title": "Next Week Face Prep" }
+                ]
   },
   {
  "title": "Day 3 — Face Shading",
       "date": "2026-11-15",
       "url": "https://player.vimeo.com/video/1249739183?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;playsinline=0",
-      "description": "Lotus Shading, Chapter Links can be found within the Player Controls of the Video",
+      "description": "Practice the Full Face once Before going to your main painting. Shade 1 - SK + MG (Skin Color + Middle Green, Shade 2 = Shade 1 (from previous mixture ) + DG (Deep Green)",
       
-"chapters": [
-  {
-    "time": "00:02:00",
-    "title": "Start"
-  }]
+ "chapters": [
+    { "title": "Start", "time": "00:00" },
+    { "title": "Face Shadow - Intro", "time": "00:51" },
+    { "title": "Face - Cast Shadow", "time": "04:16" },
+    { "title": "Face - Curvature Shadow", "time": "09:10" },
+    { "title": "Face - Slope Shadow", "time": "17:15" },
+    { "title": "Shadow - Green Demo", "time": "25:30" },
+    { "title": "Feedback", "time": "53:21" },
+    { "title": "Shadow - Main Demo", "time": "01:18:57" },
+    { "title": "Shadow Second Color", "time": "01:50:00" }
+  ]
   }
   ],
 

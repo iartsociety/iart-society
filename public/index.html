@@ -31,41 +31,177 @@
     <div class="container">
       <div id="site-header"></div>
     <h2>Info Video  - How to use this app?</h2>
-    <div class="vimeo-portrait-container">
-  <iframe
-    src="https://player.vimeo.com/video/1243591457?badge=0&autopause=0&player_id=0&app_id=58479"
-    title="So intro video - features"
-    allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-    allowfullscreen
-    referrerpolicy="strict-origin-when-cross-origin"
-    loading="lazy">
-  </iframe></div>
+    
+<!-- VIMEO VIDEO CARD -->
+<div class="video-card" id="intro-video-card"
+     role="button" tabindex="0"
+     aria-label="Play introduction video">
+  <div class="video-card-content">
+    <span class="play-button">▶</span>
+    <h3>Introduction Video</h3>
+    <p>Watch the video</p>
+  </div>
+</div>
+
+<!-- FULLSCREEN VIDEO PLAYER -->
+<div class="video-modal" id="intro-video-modal"
+     role="dialog" aria-modal="true"
+     aria-label="Introduction video" hidden>
+  <button class="video-close" id="intro-video-close"
+          aria-label="Close video">×</button>
+  <div class="video-player" id="intro-video-player"></div>
+</div>
 
 <style>
-.vimeo-portrait-container {
-  width: 100%;
-  max-width: 420px;
-  height: min(80dvh, 740px);
-  margin: 0 auto;
-  background: #000;
-  border-radius: 12px;
+.video-card {
+  position: relative;
+  max-width: 360px;
+  aspect-ratio: 9 / 16;
+  border-radius: 16px;
   overflow: hidden;
+  cursor: pointer;
+  background: linear-gradient(145deg, #364b52, #1a252b);
+  border: 1px solid #efc36b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
 }
 
-.vimeo-portrait-container iframe {
-  display: block;
+.video-card:hover {
+  border-color: white;
+}
+
+.video-card-content {
+  padding: 24px;
+}
+
+.video-card h3 {
+  color: #efc36b;
+  margin-bottom: 8px;
+}
+
+.play-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  background: #efc36b;
+  color: #1a252b;
+  font-size: 29px;
+  padding-left: 5px;
+}
+
+.video-modal[hidden] {
+  display: none;
+}
+
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, .96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 12px 20px;
+}
+
+.video-player {
   width: 100%;
   height: 100%;
-  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-@media (max-width: 600px) {
-  .vimeo-portrait-container {
-    max-width: 100%;
-    height: 75dvh;
-  }
+.video-player iframe {
+  display: block;
+  width: min(100%, 520px);
+  height: 100%;
+  max-height: 90vh;
+  aspect-ratio: 9 / 16;
+  border: 0;
+}
+
+.video-close {
+  position: absolute;
+  top: 14px;
+  right: 20px;
+  z-index: 2;
+  font-size: 36px;
+  background: transparent;
+  border: 0;
+  color: white;
+  cursor: pointer;
 }
 </style>
+
+<script>
+(() => {
+  const card = document.getElementById("intro-video-card");
+  const modal = document.getElementById("intro-video-modal");
+  const player = document.getElementById("intro-video-player");
+  const closeButton = document.getElementById("intro-video-close");
+
+  function openVideo() {
+    if (!modal.hidden) return;
+
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+
+    const iframe = document.createElement("iframe");
+    iframe.src =
+      "https://player.vimeo.com/video/1243591457" +
+      "?autoplay=1&badge=0&autopause=0" +
+      "&player_id=0&app_id=58479";
+    iframe.title = "So intro video - features";
+    iframe.allow =
+      "autoplay; fullscreen; picture-in-picture; encrypted-media";
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+
+    player.appendChild(iframe);
+    closeButton.focus();
+  }
+
+  function closeVideo() {
+    modal.hidden = true;
+    player.replaceChildren();
+    document.body.style.overflow = "";
+
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    }
+
+    card.focus();
+  }
+
+  card.addEventListener("click", openVideo);
+  card.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openVideo();
+    }
+  });
+
+  closeButton.addEventListener("click", closeVideo);
+
+  modal.addEventListener("click", e => {
+    if (e.target === modal) closeVideo();
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !modal.hidden) {
+      closeVideo();
+    }
+  });
+})();
+</script>
 
     <script src="https://player.vimeo.com/api/player.js"></script>
     <div id="site-footer"></div>
