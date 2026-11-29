@@ -92,7 +92,7 @@ function showSubscriptions(profile) {
       ? Object.entries(source).map(([id, data]) => ({ id, data }))
       : [];
   if (!entries.length) {
-    appendText(root, "p", "No subscription billing records are available in your student profile.", "muted");
+    appendText(root, "p", "No subscriptions", "muted");
     return;
   }
   for (const { id, data } of entries) {
