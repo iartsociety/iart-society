@@ -16,14 +16,6 @@ function dateLabel(value) {
   const d = dateOf(value);
   return d ? d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "Not recorded";
 }
-function safeCourseLink(page) {
-  if (typeof page !== "string" || !page) return null;
-  try {
-    const u = new URL(page, location.origin);
-    if (u.origin !== location.origin || !/\.html$/i.test(u.pathname)) return null;
-    return u.pathname + u.search;
-  } catch { return null; }
-}
 function appendText(parent, tag, text, className) {
   const node = document.createElement(tag);
   node.textContent = String(text ?? "");
@@ -36,47 +28,13 @@ function showError(message) {
   $("error").hidden = false;
   $("error").textContent = message;
 }
-async function fetchCatalog() {
-  const response = await fetch("/json/course_catalog.json", { cache: "no-store" });
-  if (!response.ok) throw new Error("Course catalog couldn't be loaded.");
-  return response.json();
-}
-function showCourses(profile, catalog) {
+function showCourseSummary(profile) {
   const ids = [...new Set(Array.isArray(profile.purchasedCourses) ? profile.purchasedCourses : [])];
-  const list = $("course-list");
-  list.replaceChildren();
   setText("course-count", String(ids.length));
-  let active = 0;
-  if (!ids.length) appendText(list, "p", "You haven't enrolled in a course yet.", "muted");
-  for (const id of ids) {
-    const info = catalog?.[id] || {};
-    const card = document.createElement("article");
-    card.className = "course";
-    appendText(card, "h3", info.title || id);
-    const expiry = dateOf(profile.courseExpirations?.[id]);
-    // No expiration on record is unknown; do not imply perpetual access.
-    const hasExpiry = Boolean(expiry);
-    const isActive = hasExpiry && expiry.getTime() > Date.now();
-    if (isActive) active++;
-    const pill = appendText(card, "span", hasExpiry ? (isActive ? "Active" : "Expired") : "Access date unavailable", "pill" + (hasExpiry ? (isActive ? " active" : " expired") : ""));
-    pill.setAttribute("aria-label", "Course access status");
-    appendText(card, "p", "Group: " + (profile.courseGroups?.[id] || "Not specified"), "muted small");
-    appendText(card, "p", hasExpiry ? "Access until: " + dateLabel(expiry) : "Access expiration: Not recorded", "muted small");
-    const link = safeCourseLink(info.page);
-    if (link && isActive) {
-      const a = document.createElement("a");
-      a.href = link;
-      a.textContent = "Open course";
-      card.appendChild(a);
-    } else if (link && !hasExpiry) {
-      // Link itself doesn't grant access: the existing course page must enforce authorization.
-      const a = document.createElement("a");
-      a.href = link;
-      a.textContent = "View course page";
-      card.appendChild(a);
-    }
-    list.appendChild(card);
-  }
+  const active = ids.filter(id => {
+    const expiration = dateOf(profile.courseExpirations?.[id]);
+    return expiration && expiration.getTime() > Date.now();
+  }).length;
   setText("active-count", String(active));
 }
 function showSubscriptions(profile) {
@@ -169,15 +127,12 @@ onAuthStateChanged(auth, async user => {
   dashboard.hidden = false;
   guest.hidden = true;
   try {
-    const [snapshot, catalog] = await Promise.all([
-      getDoc(doc(db, "users", user.uid)),
-      fetchCatalog()
-    ]);
+    const snapshot = await getDoc(doc(db, "users", user.uid));
     if (!snapshot.exists()) throw new Error("Your student profile was not found.");
     const profile = snapshot.data();
     setText("full-name", profile.name || user.displayName || "Not provided");
     setText("email", profile.email || user.email || "Not provided");
-    showCourses(profile, catalog);
+    showCourseSummary(profile);
     showSubscriptions(profile);
     await showAssignedCodes(profile, user);
     $("loading").hidden = true;

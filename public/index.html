@@ -62,27 +62,7 @@
 
     <div class="container">
       <div id="site-header"></div>
-    <section id="student-dashboard" aria-label="My student dashboard" hidden>
-
-<h1>My Dashboard</h1>
-<p class="muted">Your account, courses and access details.</p>
-<p id="loading" role="status">Loading your dashboard…</p>
-<p id="error" role="alert" hidden></p>
-<div id="content" class="grid" hidden>
-<section class="card wide"><h2>Student Profile</h2><p class="muted small">Full name</p><div class="value" id="full-name">—</div><p class="muted small">Email</p><div class="value" id="email">—</div></section>
-<section class="card"><h2>At a Glance</h2><p class="muted">Courses enrolled</p><div class="stat" id="course-count">0</div><p class="muted">Active course access</p><div class="stat" id="active-count">0</div></section>
-<section class="card full"><h2>My Courses</h2><div class="course-grid" id="course-list"></div></section>
-<section class="card full" id="assigned-codes-section" hidden><h2>Assigned Activation Codes</h2><p class="muted small">Codes waiting for activation.</p><div id="assigned-codes"></div></section>
-<section class="card full"><h2>Subscriptions</h2><div id="subscriptions"></div><p class="muted small">Paid course enrollment and recurring subscriptions are different. Billing is shown here only when subscription records exist in your account.</p></section>
-</div>
-
-</section>
-<div id="student-dashboard-guest" hidden>
-  <p><strong>Welcome to iArtSociety.</strong> Sign in to view your courses, subscriptions and account details.</p>
-  <a href="/login.html?next=%2Findex.html">Student login</a>
-</div>
-
-    <h2>Info Video  - How to use this app?</h2>
+    <h2 class="info-video-heading">Info Video — How to use this app?</h2>
     
 <!-- VIMEO VIDEO CARD -->
 <div class="video-card" id="intro-video-card"
@@ -107,8 +87,9 @@
 <style>
 .video-card {
   position: relative;
-  max-width: 100px;
-  max-height: 55px;
+  width: 350px;
+  max-width: 100%;
+  height: 100px;
   border-radius: 16px;
   overflow: hidden;
   cursor: pointer;
@@ -126,26 +107,33 @@
 }
 
 .video-card-content {
-  padding: 24px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
+.video-card-content p {display:none;}
+.info-video-heading {font-size:1rem;margin:18px 0 8px;}
 
 .video-card h3 {
   color: #efc36b;
-  margin-bottom: 8px;
+  margin: 0;
+  font-size: 1rem;
 }
 
 .play-button {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 76px;
-  height: 76px;
-  margin: 0 auto 22px;
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  flex: 0 0 42px;
   border-radius: 50%;
   background: #efc36b;
   color: #1a252b;
-  font-size: 29px;
-  padding-left: 5px;
+  font-size: 19px;
+  padding-left: 3px;
 }
 
 .video-modal[hidden] {
@@ -254,6 +242,26 @@
   });
 })();
 </script>
+
+
+    <section id="student-dashboard" aria-label="My student dashboard" hidden>
+
+<h1>My Dashboard</h1>
+<p class="muted">Your account, courses and access details.</p>
+<p id="loading" role="status">Loading your dashboard…</p>
+<p id="error" role="alert" hidden></p>
+<div id="content" class="grid" hidden>
+<section class="card wide"><h2>Student Profile</h2><p class="muted small">Full name</p><div class="value" id="full-name">—</div><p class="muted small">Email</p><div class="value" id="email">—</div></section>
+<section class="card"><h2>At a Glance - Courses Enrolled</h2><p class="muted">Courses enrolled</p><div class="stat" id="course-count">0</div><p class="muted">Active course access</p><div class="stat" id="active-count">0</div></section>
+<section class="card full" id="assigned-codes-section" hidden><h2>Assigned Activation Codes</h2><p class="muted small">Codes waiting for activation.</p><div id="assigned-codes"></div></section>
+<section class="card full"><h2>Subscriptions</h2><div id="subscriptions"></div><p class="muted small">Paid course enrollment and recurring subscriptions are different. Billing is shown here only when subscription records exist in your account.</p></section>
+</div>
+
+</section>
+<div id="student-dashboard-guest" hidden>
+  <p><strong>Welcome to iArtSociety.</strong> Sign in to view your courses, subscriptions and account details.</p>
+  <a href="/login.html?next=%2Findex.html">Student login</a>
+</div>
 
     <script src="https://player.vimeo.com/api/player.js"></script>
     <div id="site-footer"></div>
