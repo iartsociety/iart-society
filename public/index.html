@@ -24,12 +24,64 @@
 <meta  name="apple-mobile-web-app-title"  content="iArtSociety">
 <meta  name="apple-mobile-web-app-status-bar-style"  content="default">
 <meta  name="theme-color"  content="#1a252b">
+
+<style>
+/* Student dashboard styles, isolated from the existing website */
+#student-dashboard{max-width:1080px;margin:12px auto 34px;color:#f6f4ed;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+#student-dashboard *{box-sizing:border-box}
+#student-dashboard h1{font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 6px;color:#efc36b}
+#student-dashboard h2{font-size:1.2rem;color:#efc36b;margin:0 0 17px}
+#student-dashboard .muted{color:#b7c8c7}
+#student-dashboard .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+#student-dashboard .card{background:#24363c;border:1px solid #526268;border-radius:14px;padding:22px;min-width:0}
+#student-dashboard .wide{grid-column:span 2}
+#student-dashboard .full{grid-column:1/-1}
+#student-dashboard .small{font-size:.85rem}
+#student-dashboard .value{font-size:1.05rem;font-weight:600;overflow-wrap:anywhere}
+#student-dashboard .stat{font-size:2rem;color:#efc36b;font-weight:700}
+#student-dashboard .course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:13px}
+#student-dashboard .course{background:#1d2d32;border:1px solid #526268;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+#student-dashboard .course h3{font-size:1.04rem;margin:0}
+#student-dashboard .course p{margin:0}
+#student-dashboard .course a{align-self:flex-start;margin-top:auto;color:#efc36b;text-decoration:none;border:1px solid #efc36b;border-radius:7px;padding:7px 12px}
+#student-dashboard .pill{display:inline-block;font-size:.8rem;border:1px solid #718781;border-radius:50px;padding:2px 9px;width:fit-content}
+#student-dashboard .pill.expired{border-color:#cc8c8c;color:#ffb1b1}
+#student-dashboard .pill.active{border-color:#79ab94;color:#a8dfc1}
+#student-dashboard .item{border-top:1px solid #526268;padding:12px 0}
+#student-dashboard .item:first-of-type{border-top:0;padding-top:0}
+#student-dashboard #error{color:#ffb6b6}
+#student-dashboard [hidden]{display:none!important}
+#student-dashboard a{color:#efc36b}
+#student-dashboard-guest{background:#24363c;border:1px solid #526268;padding:18px;border-radius:12px;margin:14px 0 22px}
+#student-dashboard-guest a{color:#efc36b}
+@media(max-width:730px){#student-dashboard .grid{grid-template-columns:1fr}#student-dashboard .wide{grid-column:span 1}}
+</style>
 </head>
 
   <body class="home">
 
     <div class="container">
       <div id="site-header"></div>
+    <section id="student-dashboard" aria-label="My student dashboard" hidden>
+
+<h1>My Dashboard</h1>
+<p class="muted">Your account, courses and access details.</p>
+<p id="loading" role="status">Loading your dashboard…</p>
+<p id="error" role="alert" hidden></p>
+<div id="content" class="grid" hidden>
+<section class="card wide"><h2>Student Profile</h2><p class="muted small">Full name</p><div class="value" id="full-name">—</div><p class="muted small">Email</p><div class="value" id="email">—</div></section>
+<section class="card"><h2>At a Glance</h2><p class="muted">Courses enrolled</p><div class="stat" id="course-count">0</div><p class="muted">Active course access</p><div class="stat" id="active-count">0</div></section>
+<section class="card full"><h2>My Courses</h2><div class="course-grid" id="course-list"></div></section>
+<section class="card full" id="assigned-codes-section" hidden><h2>Assigned Activation Codes</h2><p class="muted small">Codes waiting for activation.</p><div id="assigned-codes"></div></section>
+<section class="card full"><h2>Subscriptions</h2><div id="subscriptions"></div><p class="muted small">Paid course enrollment and recurring subscriptions are different. Billing is shown here only when subscription records exist in your account.</p></section>
+</div>
+
+</section>
+<div id="student-dashboard-guest" hidden>
+  <p><strong>Welcome to iArtSociety.</strong> Sign in to view your courses, subscriptions and account details.</p>
+  <a href="/login.html?next=%2Findex.html">Student login</a>
+</div>
+
     <h2>Info Video  - How to use this app?</h2>
     
 <!-- VIMEO VIDEO CARD -->
@@ -55,8 +107,8 @@
 <style>
 .video-card {
   position: relative;
-  max-width: 360px;
-  aspect-ratio: 9 / 16;
+  max-width: 100px;
+  max-height: 55px;
   border-radius: 16px;
   overflow: hidden;
   cursor: pointer;
@@ -208,5 +260,6 @@
 <script type="module" src="/js/header_footer.js"></script>
 <script src="./script.js" type="module"></script>
 <script type="module" src="/js/navigation.js"></script>
+<script type="module" src="/js/student-dashboard.js"></script>
   </body>
 </html>

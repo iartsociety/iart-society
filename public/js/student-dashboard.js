@@ -158,10 +158,16 @@ async function showAssignedCodes(profile, user) {
 }
 
 onAuthStateChanged(auth, async user => {
+  const dashboard = document.getElementById("student-dashboard");
+  const guest = document.getElementById("student-dashboard-guest");
+  if (!dashboard || !guest) return;
   if (!user) {
-    location.replace("/login.html?next=" + encodeURIComponent("/dashboard.html"));
+    dashboard.hidden = true;
+    guest.hidden = false;
     return;
   }
+  dashboard.hidden = false;
+  guest.hidden = true;
   try {
     const [snapshot, catalog] = await Promise.all([
       getDoc(doc(db, "users", user.uid)),
