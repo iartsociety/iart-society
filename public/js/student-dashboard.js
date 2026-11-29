@@ -28,14 +28,59 @@ function showError(message) {
   $("error").hidden = false;
   $("error").textContent = message;
 }
-function showCourseSummary(profile) {
-  const ids = [...new Set(Array.isArray(profile.purchasedCourses) ? profile.purchasedCourses : [])];
-  setText("course-count", String(ids.length));
-  const active = ids.filter(id => {
-    const expiration = dateOf(profile.courseExpirations?.[id]);
-    return expiration && expiration.getTime() > Date.now();
-  }).length;
-  setText("active-count", String(active));
+async function showActiveCourseCards(profile) {
+  const root = $("active-course-cards");
+  root.replaceChildren();
+
+  const enrolled = [...new Set(
+    Array.isArray(profile.purchasedCourses) ? profile.purchasedCourses : []
+  )];
+  const now = Date.now();
+  // No valid future expiration means the course is not shown here.
+  const active = enrolled.map(id => ({
+    id,
+    expiry: dateOf(profile.courseExpirations?.[id])
+  })).filter(course => course.expiry && course.expiry.getTime() > now);
+
+  if (!active.length) {
+    appendText(root, "p", "No active courses.", "muted small");
+    return;
+  }
+
+  let catalog = {};
+  try {
+    const response = await fetch("/json/course_catalog.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("Course catalog unavailable");
+    catalog = await response.json();
+  } catch (error) {
+    console.warn("Could not load course titles/links", error);
+  }
+
+  for (const course of active) {
+    const info = catalog?.[course.id] || {};
+    const link = document.createElement("a");
+    link.className = "active-course-link";
+    const page = typeof info.page === "string" ? info.page.trim() : "";
+    // Never link to unknown or external destinations from catalog data.
+    try {
+      const url = new URL(page, window.location.origin);
+      if (!page || url.origin !== window.location.origin || !/\.html$/i.test(url.pathname)) {
+        throw new Error("Unrecognized course link");
+      }
+      link.href = url.pathname + url.search;
+    } catch {
+      link.href = "/courses.html";
+    }
+    link.setAttribute("aria-label", `Open ${info.title || course.id}, expires ${dateLabel(course.expiry)}`);
+
+    appendText(link, "span", "🎨", "active-course-icon").setAttribute("aria-hidden", "true");
+    const details = document.createElement("span");
+    details.className = "active-course-text";
+    appendText(details, "span", info.title || course.id, "active-course-title");
+    appendText(details, "span", "Expires: " + dateLabel(course.expiry), "active-course-expiry");
+    link.appendChild(details);
+    root.appendChild(link);
+  }
 }
 function showSubscriptions(profile) {
   const root = $("subscriptions");
@@ -47,7 +92,7 @@ function showSubscriptions(profile) {
       ? Object.entries(source).map(([id, data]) => ({ id, data }))
       : [];
   if (!entries.length) {
-    appendText(root, "p", "No subscriptions.", "muted");
+    appendText(root, "p", "No subscription billing records are available in your student profile.", "muted");
     return;
   }
   for (const { id, data } of entries) {
@@ -132,7 +177,7 @@ onAuthStateChanged(auth, async user => {
     const profile = snapshot.data();
     setText("full-name", profile.name || user.displayName || "Not provided");
     setText("email", profile.email || user.email || "Not provided");
-    showCourseSummary(profile);
+    await showActiveCourseCards(profile);
     showSubscriptions(profile);
     await showAssignedCodes(profile, user);
     $("loading").hidden = true;
