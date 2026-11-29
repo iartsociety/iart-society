@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>My Dashboard | iArtSociety</title>
+<style>
+:root{color-scheme:dark;--bg:#1a252b;--panel:#24363c;--border:#526268;--gold:#efc36b;--text:#f6f4ed;--muted:#b7c8c7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{border-bottom:1px solid #65583d;padding:20px max(20px,calc((100vw - 1080px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+a{color:var(--gold)}.brand{font-size:1.3rem;color:var(--gold);font-weight:750;text-decoration:none}.back{border:1px solid #7d775c;border-radius:8px;padding:9px 13px;text-decoration:none}
+main{max-width:1080px;margin:auto;padding:32px 20px 80px}h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 6px;color:var(--gold)}h2{font-size:1.2rem;color:var(--gold);margin:0 0 17px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px;min-width:0}.wide{grid-column:span 2}.full{grid-column:1/-1}.small{font-size:.85rem}.value{font-size:1.05rem;font-weight:600;overflow-wrap:anywhere}.stat{font-size:2rem;color:var(--gold);font-weight:700}.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:13px}.course{background:#1d2d32;border:1px solid #526268;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}.course h3{font-size:1.04rem;margin:0}.course p{margin:0}.course a{align-self:flex-start;margin-top:auto;text-decoration:none;border:1px solid var(--gold);border-radius:7px;padding:7px 12px}.pill{display:inline-block;font-size:.8rem;border:1px solid #718781;border-radius:50px;padding:2px 9px;width:fit-content}.pill.expired{border-color:#cc8c8c;color:#ffb1b1}.pill.active{border-color:#79ab94;color:#a8dfc1}.item{border-top:1px solid var(--border);padding:12px 0}.item:first-of-type{border-top:0;padding-top:0}#error{color:#ffb6b6}#loading{color:var(--muted)}[hidden]{display:none!important}@media(max-width:730px){.grid{grid-template-columns:1fr}.wide{grid-column:span 1}header{padding:16px 20px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/index.html">iArtSociety</a><a class="back" href="/courses.html">My Courses</a></header>
+<main>
+<h1>My Dashboard</h1>
+<p class="muted">Your account, courses and access details.</p>
+<p id="loading" role="status">Loading your dashboard…</p>
+<p id="error" role="alert" hidden></p>
+<div id="content" class="grid" hidden>
+<section class="card wide"><h2>Student Profile</h2><p class="muted small">Full name</p><div class="value" id="full-name">—</div><p class="muted small">Email</p><div class="value" id="email">—</div></section>
+<section class="card"><h2>At a Glance</h2><p class="muted">Courses enrolled</p><div class="stat" id="course-count">0</div><p class="muted">Active course access</p><div class="stat" id="active-count">0</div></section>
+<section class="card full"><h2>My Courses</h2><div class="course-grid" id="course-list"></div></section>
+<section class="card full" id="assigned-codes-section" hidden><h2>Assigned Activation Codes</h2><p class="muted small">Codes waiting for activation.</p><div id="assigned-codes"></div></section>
+<section class="card full"><h2>Subscriptions</h2><div id="subscriptions"></div><p class="muted small">Paid course enrollment and recurring subscriptions are different. Billing is shown here only when subscription records exist in your account.</p></section>
+</div>
+</main>
+<script type="module" src="/js/student-dashboard.js"></script>
+</body>
+</html>
