@@ -1,0 +1,23 @@
+
+{
+  "title": "Skanda Vel Tanjore Painting Guide",
+  "thumbnail": "/images/courses/skanda_vel/thumbnail.png",
+  "documents": [],
+  "videos": [
+    {
+      "title": "Introduction to Materials",
+      "url": "https://player.vimeo.com/video/1249798785?badge=0&autopause=0&player_id=0&app_id=58479",
+      "mustWatch": true,
+      "description": "All the Materials in your Kit is explained here.",
+    },
+    {
+      "title": "Board and Transfering the Design",
+      "url": "https://player.vimeo.com/video/1249798786?badge=0&autopause=0&player_id=0&app_id=58479",
+      "mustWatch": true,
+      "description": "Design Transfer Steps are outlined here. Please make sure to follow the steps carefully.",
+    }
+  ],
+  "images": {
+    "manifest": "/json/courses/skanda_vel_gallery.json"
+  }
+}

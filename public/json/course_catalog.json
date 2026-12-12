@@ -33,5 +33,12 @@
   "courseCode": "M2D",
   "page": "/courses/meenakshi.html",
   "image": "/images/courses/meenakshi/thumbnail.png"
+  },
+  
+  "skanda-vel-tanjore": {
+  "title": "Skanda Vel Tanjore Painting",
+  "courseCode": "VEL",
+  "page": "/courses/skanda_vel.html",
+  "image": "/images/courses/skanda_vel/thumbnail.png"
   }
 }
