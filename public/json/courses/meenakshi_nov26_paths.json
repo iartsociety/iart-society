@@ -53,13 +53,25 @@
       "url": "https://player.vimeo.com/video/1240053602?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
     },
     {
-      "title": "Thombai base coat p1",
+      "title": "Thombai Base coat p1",
+      "url": "https://player.vimeo.com/video/1246806283?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479",
+      "mustWatch": false,
+      "description": "The thombai colors and base coat for the skirt are explained in this video"
+    },
+    {
+      "title": "Thombai Base coat p2",
+      "url": "https://player.vimeo.com/video/1246806285?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479",
+      "mustWatch": false,
+      "description": "The remaining thombai colors are explained in this video"
+    },
+    {
+      "title": "Thombai Shading coat p1",
       "url": "https://player.vimeo.com/video/1246806284?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479",
       "mustWatch": false,
       "description": "The thombai colors and base coat for the skirt are explained in this video"
     },
     {
-      "title": "Thombai base coat p2",
+      "title": "Thombai Shading coat p2",
       "url": "https://player.vimeo.com/video/1246806278?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479",
       "mustWatch": false,
       "description": "The remaining thombai colors are explained in this video"
@@ -102,7 +114,7 @@
   },
   {
  "title": "Day 3 — Face Shading",
-      "date": "2026-11-15",
+      "date": "2026-11-22",
       "url": "https://player.vimeo.com/video/1249739183?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;playsinline=0",
       "description": "Practice the Full Face once Before going to your main painting. Shade 1 - SK + MG (Skin Color + Middle Green, Shade 2 = Shade 1 (from previous mixture ) + DG (Deep Green)",
       
@@ -117,7 +129,21 @@
     { "title": "Shadow - Main Demo", "time": "01:18:57" },
     { "title": "Shadow Second Color", "time": "01:50:00" }
   ]
-  }
+  },
+    
+{
+  "title": "Day 4 — Drawing Tripundra & Lingam",
+  "date": "2026-12-05",
+  "url": "https://player.vimeo.com/video/1253154912?badge=0&autopause=0&player_id=0&app_id=58479&playsinline=0",
+  "description": ""
+},
+{
+  "title": "Day 5 — Parrot Shading",
+  "date": "2026-12-06",
+  "url": "https://player.vimeo.com/video/1253154911?badge=0&autopause=0&player_id=0&app_id=58479&playsinline=0",
+  "description": ""
+}
+
   ],
 
   "images": {
