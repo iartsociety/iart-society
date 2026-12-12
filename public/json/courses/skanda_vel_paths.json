@@ -17,6 +17,15 @@
       "description": "Design Transfer Steps are outlined here. Please make sure to follow the steps carefully."
     }
   ],
+
+   "zoomVideos": [
+    {
+      "title": "Day 1 — Course Info and App Intro",
+      "date": "2026-11-11",
+      "url": "https://player.vimeo.com/video/1254726135?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;playsinline=0",
+      "description": "Introduction Video, Chapter Links can be found within the Player Controls of the Video"
+    }
+  ],
   "images": {
     "manifest": "/json/courses/skanda_vel_gallery.json"
   }
