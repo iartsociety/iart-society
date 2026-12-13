@@ -1,0 +1,10 @@
+{
+  "title": "Kolam Manai",
+  "thumbnail": "/images/courses/kolam-manai/thumbnail.png",
+  "documents": [],
+  "videos": [],
+  "zoomVideos": [],
+  "images": {
+    "manifest": "/json/courses/kolam-manai_gallery.json"
+  }
+}
