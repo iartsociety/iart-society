@@ -40,5 +40,13 @@
   "courseCode": "VEL",
   "page": "/courses/skanda_vel.html",
   "image": "/images/courses/skanda_vel/thumbnail.png"
+  },
+
+  
+  "kolam-manai": {
+    "title": "Kolam Manai",
+    "courseCode": "MNAI",
+    "page": "/kolam-manai.html",
+    "image": "/images/courses/kolam-manai/thumbnail.png"
   }
 }
