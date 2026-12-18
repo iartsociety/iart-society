@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everything Ramayan Painting Guide</title>
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chelsea+Market&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100..700&display=swap" rel="stylesheet">
+</head><body data-course-config="/json/courses/ramayan-painting_online_paths.json">
+<div class="container"><div id="site-header"></div><h3 id="course-title" class="chelsea-market-regular"></h3>
+<img id="course-thumbnail" width="300" height="200" alt="Course thumbnail"></div>
+<div class="step-card"><button class="step-toggle">Documents</button><div class="step-content hidden" id="course-documents"></div></div>
+<div class="step-card"><button class="step-toggle">Videos</button><div class="step-content hidden" id="course-videos"></div></div>
+<div class="step-card"><button class="step-toggle">Zoom Videos</button><div class="step-content hidden" id="course-zoom-videos"></div></div>
+<div class="step-card"><button class="step-toggle">Images</button><div class="step-content hidden"><div id="course-images" class="course-galleries"></div></div></div>
+<div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Image gallery">
+<button id="close-lightbox" class="lightbox-close" type="button" aria-label="Close image">&times;</button>
+<button id="prev-image" class="gallery-arrow gallery-prev" type="button" aria-label="Previous image">&#10094;</button>
+<img id="lightbox-img" src="" alt=""><button id="next-image" class="gallery-arrow gallery-next" type="button" aria-label="Next image">&#10095;</button>
+<div id="image-counter" class="image-counter"></div></div><div id="site-footer"></div>
+<script type="module" src="/js/header_footer.js"></script><script src="/js/script.js"></script>
+<script>document.querySelectorAll(".step-toggle").forEach(button=>button.addEventListener("click",()=>button.nextElementSibling.classList.toggle("hidden")));</script>
+<script src="https://player.vimeo.com/api/player.js"></script><script type="module" src="/js/course-content.js"></script></body></html>

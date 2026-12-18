@@ -1,4 +1,3 @@
-
 {
   "lotus-lippan-art": {
     "title": "Lotus Lippan Art",
@@ -6,46 +5,46 @@
     "page": "/courses/lotuslippan.html",
     "image": "/images/courses/lotuslippan/thumbnail.png"
   },
-
   "ganesha-diya": {
     "title": "Ganesha Diya Wall Hanging",
     "courseCode": "DIYA",
     "page": "/courses/ganeshadiya.html",
     "image": "/images/courses/ganeshadiya/thumbnail.png"
   },
-
   "gajalakshmi": {
     "title": "Gajalakshmi",
     "courseCode": "GAJA",
     "page": "/courses/gajalakshmi.html",
     "image": "/images/courses/gajalakshmi/thumbnail.png"
   },
-
   "tree-of-life": {
     "title": "Tree Of Life",
     "courseCode": "TREE",
     "page": "/courses/tree_of_life.html",
     "image": "/images/courses/treeoflife/thumbnail.png"
   },
-  
   "meenakshi-2d-tanjore": {
-  "title": "Meenakshi 2D Tanjore Painting",
-  "courseCode": "M2D",
-  "page": "/courses/meenakshi.html",
-  "image": "/images/courses/meenakshi/thumbnail.png"
+    "title": "Meenakshi 2D Tanjore Painting",
+    "courseCode": "M2D",
+    "page": "/courses/meenakshi.html",
+    "image": "/images/courses/meenakshi/thumbnail.png"
   },
-  
   "skanda-vel-tanjore": {
-  "title": "Skanda Vel Tanjore Painting",
-  "courseCode": "VEL",
-  "page": "/courses/skanda_vel.html",
-  "image": "/images/courses/skanda_vel/thumbnail.png"
+    "title": "Skanda Vel Tanjore Painting",
+    "courseCode": "VEL",
+    "page": "/courses/skanda_vel.html",
+    "image": "/images/courses/skanda_vel/thumbnail.png"
   },
-
   "kolam-manai": {
     "title": "Kolam Manai",
     "courseCode": "MNAI",
     "page": "/courses/kolam_manai.html",
     "image": "/images/courses/kolam_manai/thumbnail.png"
+  },
+  "ramayan-painting": {
+    "title": "Everything Ramayan",
+    "courseCode": "RAMA",
+    "page": "/courses/ramayan.html",
+    "image": "/images/courses/ramayan/thumbnail.png"
   }
 }

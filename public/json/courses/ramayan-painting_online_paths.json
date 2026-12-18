@@ -1,0 +1,10 @@
+{
+  "title": "Everything Ramayan",
+  "thumbnail": "/images/courses/ramayan/thumbnail.png",
+  "documents": [],
+  "videos": [],
+  "zoomVideos": [],
+  "images": {
+    "manifest": "/json/courses/ramayan-painting_gallery.json"
+  }
+}
