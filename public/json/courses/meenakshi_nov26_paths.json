@@ -35,21 +35,21 @@
       "description": "Brush Cleaning and Maintenance is a very important step, do not skip. Learn how to clean your brushes properly and maintain them for long life."
     },
     {
-      "title": "Painting Lotus",
+      "title": "Painting Lotus - Base Coat",
       "url": "https://player.vimeo.com/video/1240053349?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
     },
     {
-      "title": "Parrot Green",
+      "title": "Parrot Green - Base Coat",
       "url": "https://player.vimeo.com/video/1240053504?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
     },
     {
-      "title": "Gold Jewelry",
+      "title": "Gold Jewelry - Base Coat",
       "url": "https://player.vimeo.com/video/1240053563?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479",
       "mustWatch": true,
       "description": "Gold covers a lot of the painting. It will cover some of the details in the line art. THIS IS OK, proceed. We will fill the details later."
     },
     {
-      "title": "Saree Green",
+      "title": "Saree Green - Base Coat",
       "url": "https://player.vimeo.com/video/1240053602?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
     },
     {
@@ -141,6 +141,12 @@
   "title": "Day 5 — Parrot Shading",
   "date": "2026-12-06",
   "url": "https://player.vimeo.com/video/1253154911?badge=0&autopause=0&player_id=0&app_id=58479&playsinline=0",
+  "description": ""
+},
+{
+  "title": "Day 6 — Saree Shading",
+  "date": "2026-12-06",
+  "url": "https://player.vimeo.com/video/1256455652?badge=0&autopause=0&player_id=0&app_id=58479&playsinline=0",
   "description": ""
 }
 
